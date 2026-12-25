@@ -53,12 +53,12 @@ more.addEventListener('click',()=>{[...list.children].forEach(c=>c.hidden=false)
 const form=document.getElementById('review-form'),hint=form.querySelector('.hint'),send=form.querySelector('button');
 form.addEventListener('submit',e=>{
   e.preventDefault();
-  const d=new FormData(form),ok=d.get('ok');
+  const d=new FormData(form);
   if(d.get('site'))return;
   if(!d.get('name').trim()||!d.get('text').trim()){hint.textContent='Напишіть, будь ласка, ім’я та відгук.';return}
   send.disabled=true;hint.textContent='Надсилаю…';
-  fetch(SAVE,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.1340251947':d.get('name').trim(),'entry.1384510352':d.get('kind'),'entry.177719952':d.get('text').trim(),'entry.117116319':ok?'так':'ні'})})
-    .then(()=>{form.reset();hint.textContent=ok?'Дякую! Відгук надіслано. Він з’явиться тут після перевірки.':'Дякую! Відгук надіслано. Його побачу тільки я.'})
+  fetch(SAVE,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.1340251947':d.get('name').trim(),'entry.1384510352':d.get('kind'),'entry.177719952':d.get('text').trim(),'entry.117116319':'так'})})
+    .then(()=>{form.reset();hint.textContent='Дякую! Відгук надіслано. Він з’явиться тут після перевірки.'})
     .catch(()=>{hint.textContent='Не вдалося надіслати. Перевірте інтернет і спробуйте ще раз.'})
     .finally(()=>{send.disabled=false});
 });
