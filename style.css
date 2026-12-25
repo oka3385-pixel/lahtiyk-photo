@@ -1,0 +1,50 @@
+@font-face{font-family:Onest;font-weight:300;font-display:swap;src:url(onest-latin-300-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-2199}
+@font-face{font-family:Onest;font-weight:300;font-display:swap;src:url(onest-cyrillic-300-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491}
+@font-face{font-family:Onest;font-weight:400;font-display:swap;src:url(onest-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-2199}
+@font-face{font-family:Onest;font-weight:400;font-display:swap;src:url(onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491}
+@font-face{font-family:Onest;font-weight:500;font-display:swap;src:url(onest-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-2199}
+@font-face{font-family:Onest;font-weight:500;font-display:swap;src:url(onest-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491}
+
+:root{--side:40px}
+html{scroll-behavior:smooth}
+body{margin:0;background:#000}
+a{color:inherit}a:hover{opacity:.7}
+:focus-visible{outline:2px solid #888;outline-offset:3px}
+.bar{position:relative;z-index:2;display:flex;gap:16px 32px;justify-content:space-between;align-items:center}
+#menu{display:flex;gap:4px 28px}
+.cta{background:#fff;color:#000;text-decoration:none;padding:12px 22px;font-weight:500}
+.burger{display:none;font:inherit;font-weight:500;color:#fff;background:none;border:1px solid #fff;padding:11px 20px;cursor:pointer}
+.shot{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.ph{height:auto;filter:grayscale(1);transition:filter .3s}
+.shot:hover .ph,.shot:focus-visible .ph{filter:none}
+.bio{text-align:justify;hyphens:auto}
+.touch{display:none}
+@media (hover:none){.mouse{display:none}.touch{display:inline}.shot:hover .ph{filter:grayscale(1)}}
+dialog{border:0;padding:0;background:none;max-width:100vw;max-height:100vh;width:100vw;height:100vh;height:100dvh}
+dialog[open]{display:flex;align-items:center;justify-content:center}
+dialog::backdrop{background:rgba(0,0,0,.94)}
+dialog img{max-width:92vw;max-height:88vh;object-fit:contain}
+dialog button{position:absolute;font:400 16px Onest,sans-serif;color:#fff;background:#000;border:1px solid #777;min-width:48px;min-height:48px;padding:0 16px;cursor:pointer}
+#close{top:16px;right:16px}#prev{left:16px;bottom:16px}#next{right:16px;bottom:16px}
+@media (max-width:760px){
+ :root{--side:20px}
+ .bar{flex-wrap:wrap}
+ .burger{display:block}.cta{display:none}
+ #menu{display:none;width:100%;flex-direction:column;gap:0;background:#000;padding:8px 20px;box-sizing:border-box}
+ .bar.open #menu{display:flex}
+ #menu a{padding:14px 0!important;font-size:20px}
+ .name{font-size:15vw!important}
+ .bio{text-align:left;hyphens:manual}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ph{transition:none}}
+
+/* animation: runs only when the visitor has not asked for reduced motion */
+.anim .line{overflow:hidden;padding:.1em 0;margin:-.1em 0}
+.anim .line>span{display:inline-block;animation:rise 1.1s cubic-bezier(.2,.8,.2,1) .15s both}
+.anim .line+.line>span{animation-delay:.4s}
+@keyframes rise{from{transform:translateY(115%)}}
+.anim h2,.anim .shot{opacity:0;transform:translateY(32px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--wait,0s)}
+.anim h2.in,.anim .shot.in{opacity:1;transform:none}
+.words b{font-weight:inherit;color:#858585;transition:color .5s}
+.words b.lit{color:#fff}
+@media print{.anim h2,.anim .shot{opacity:1;transform:none}}
