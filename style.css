@@ -48,3 +48,27 @@ dialog button{position:absolute;font:400 16px Onest,sans-serif;color:#fff;backgr
 .words b{font-weight:inherit;color:#858585;transition:color .5s}
 .words b.lit{color:#fff}
 @media print{.anim h2,.anim .shot{opacity:1;transform:none}}
+
+/* review form */
+.review{flex:2 1 320px;display:flex;flex-direction:column;gap:24px}
+.review label{display:flex;flex-direction:column;gap:8px;font-weight:500}
+.review input:not([type=checkbox]),.review select,.review textarea{font:400 18px/1.4 Onest,sans-serif;color:#000;background:#fff;border:1px solid #000;border-radius:0;padding:14px 16px;width:100%;box-sizing:border-box}
+.review select{-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center;padding-right:44px}
+.review textarea{resize:vertical}
+.review .check{flex-direction:row;align-items:center;gap:12px;font-weight:400;min-height:44px;cursor:pointer}
+.review .check input{width:22px;height:22px;margin:0;accent-color:#000;flex:none}
+.review button{align-self:flex-start;font:500 20px Onest,sans-serif;color:#fff;background:#000;border:0;padding:20px 36px;cursor:pointer}
+.review button:hover{opacity:.8}
+.hint{margin:0;color:#555}
+.review .trap{position:absolute;left:-9999px}
+.review button:disabled{opacity:.5;cursor:default}
+.hint:empty{display:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.cards:empty,.cards:not(:empty)+#review-empty{display:none}
+.card{margin:0;border:1px solid #000;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.card blockquote{margin:0;font-size:18px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.card figcaption{border-top:1px solid #000;padding-top:14px}
+.card b{display:block;font-weight:500;font-size:18px}
+.card span{color:#555}
+.card[hidden],.more[hidden]{display:none}
+.more{margin-top:24px;font:500 16px Onest,sans-serif;color:#000;background:#fff;border:1px solid #000;padding:14px 24px;cursor:pointer}

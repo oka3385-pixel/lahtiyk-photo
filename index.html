@@ -27,6 +27,7 @@
 <a href="#portfolio" style="text-decoration: none; padding: 10px 0">Портфоліо</a>
 <a href="#services" style="text-decoration: none; padding: 10px 0">Послуги</a>
 <a href="#about" style="text-decoration: none; padding: 10px 0">Про мене</a>
+<a href="#reviews" style="text-decoration: none; padding: 10px 0">Відгуки</a>
 <a href="#contact" style="text-decoration: none; padding: 10px 0">Контакти</a>
 </nav>
 <a class="cta" href="#contact">Записатися</a>
@@ -136,6 +137,30 @@
 <li style="border-top: 1px solid #777; padding-top: 20px"><div style="color: #9a9a9a">3</div><h3 style="margin: 28px 0 8px; font-size: 22px; font-weight: 500">Знімаємо</h3><p style="margin: 0; color: #b5b5b5">Я підказую, як стати й куди дивитись</p></li>
 <li style="border-top: 1px solid #777; padding-top: 20px"><div style="color: #9a9a9a">4</div><h3 style="margin: 28px 0 8px; font-size: 22px; font-weight: 500">Отримуєте фото</h3><p style="margin: 0; color: #b5b5b5">Протягом 10 днів, в онлайн-галереї</p></li>
 </ol>
+</section>
+
+<section id="reviews" style="padding: 100px var(--side); background: #fff; color: #000; display: flex; flex-direction: column; gap: 60px">
+<h2 style="margin: 0; font-weight: 300; font-size: clamp(36px, 6vw, 84px); line-height: 1; letter-spacing: -0.03em">ВІДГУКИ —</h2>
+<div>
+<div id="review-list" class="cards"></div>
+<p id="review-empty" style="margin: 0; font-size: 18px; color: #555">Тут поки немає відгуків. Ваш може бути першим.</p>
+<button type="button" id="review-more" class="more" hidden>Показати ще</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 80px; border-top: 1px solid #000; padding-top: 32px">
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 28px; font-weight: 500; line-height: 1.2">Залишити відгук</h3>
+<p style="margin: 0; max-width: 340px; color: #555">Були в мене на зйомці? Напишіть, як усе пройшло.</p>
+</div>
+<form id="review-form" class="review">
+<label>Ваше ім’я<input name="name" autocomplete="given-name" maxlength="60" required></label>
+<label>Яка була зйомка<select name="kind"><option>Індивідуальна</option><option>Love story</option><option>Сімейна</option><option>Подія</option></select></label>
+<label>Відгук<textarea name="text" rows="6" maxlength="1000" required></textarea></label>
+<label class="trap" aria-hidden="true">Не заповнюйте це поле<input name="site" tabindex="-1" autocomplete="off"></label>
+<label class="check"><input type="checkbox" name="ok">Можна показати цей відгук на сайті з моїм ім’ям</label>
+<button type="submit">Надіслати відгук</button>
+<p class="hint" role="status"></p>
+</form>
+</div>
 </section>
 
 <footer id="contact" style="min-height: 650px; box-sizing: border-box; padding: 100px var(--side) 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 60px">

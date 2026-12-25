@@ -29,3 +29,36 @@ if(document.documentElement.classList.contains('anim')){
   const light=()=>{const r=phrase.getBoundingClientRect(),from=innerHeight*.9,to=innerHeight*.45,p=(from-(r.top+r.height/2))/(from-to);words.forEach((b,i)=>b.classList.toggle('lit',i<p*words.length))};
   addEventListener('scroll',light,{passive:true});addEventListener('resize',light);light();
 }
+
+// reviews: the form saves to Viktoriia's Google Sheet, the page shows only the ones she approved
+const SAVE='https://docs.google.com/forms/d/e/1FAIpQLSdkLrDbvyOwppJIcoXSAvxxdWnsjTk1ADpZwg4yt6bnDhIcOA/formResponse';
+const READ='https://docs.google.com/spreadsheets/d/e/2PACX-1vSvCgWHNyg8ANUDMAYxieTWIiSBZDxxk4xYANTyvPHdJ6qGey6ng41LENQZfuVrR8t8cncUQ3WB_khy/pub?gid=0&single=true&output=csv';
+function parseCsv(t){
+  const rows=[[]];let cell='',quoted=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(quoted){if(c==='"'){if(t[i+1]==='"'){cell+='"';i++}else quoted=false}else cell+=c}
+    else if(c==='"')quoted=true;
+    else if(c===','){rows.at(-1).push(cell);cell=''}
+    else if(c==='\n'){rows.at(-1).push(cell);cell='';rows.push([])}
+    else if(c!=='\r')cell+=c}
+  rows.at(-1).push(cell);return rows}
+const list=document.getElementById('review-list'),more=document.getElementById('review-more');
+fetch(READ).then(r=>{if(!r.ok)throw r.status;return r.text()}).then(t=>{
+  parseCsv(t).slice(1).filter(r=>r[2]&&r[2].trim()).forEach((r,i)=>{
+    const f=document.createElement('figure'),q=document.createElement('blockquote'),c=document.createElement('figcaption'),b=document.createElement('b'),s=document.createElement('span');
+    f.className='card';f.hidden=i>5;q.textContent=r[2].trim();b.textContent=r[0].trim();s.textContent=r[1].trim();c.append(b,s);f.append(q,c);list.append(f)});
+  more.hidden=list.children.length<7;
+}).catch(()=>{});
+more.addEventListener('click',()=>{[...list.children].forEach(c=>c.hidden=false);more.hidden=true});
+const form=document.getElementById('review-form'),hint=form.querySelector('.hint'),send=form.querySelector('button');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const d=new FormData(form),ok=d.get('ok');
+  if(d.get('site'))return;
+  if(!d.get('name').trim()||!d.get('text').trim()){hint.textContent='Напишіть, будь ласка, ім’я та відгук.';return}
+  send.disabled=true;hint.textContent='Надсилаю…';
+  fetch(SAVE,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.1340251947':d.get('name').trim(),'entry.1384510352':d.get('kind'),'entry.177719952':d.get('text').trim(),'entry.117116319':ok?'так':'ні'})})
+    .then(()=>{form.reset();hint.textContent=ok?'Дякую! Відгук надіслано. Він з’явиться тут після перевірки.':'Дякую! Відгук надіслано. Його побачу тільки я.'})
+    .catch(()=>{hint.textContent='Не вдалося надіслати. Перевірте інтернет і спробуйте ще раз.'})
+    .finally(()=>{send.disabled=false});
+});
